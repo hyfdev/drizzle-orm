@@ -148,8 +148,8 @@ export const handle = async (
 		return { status: 'ok' as const, dialect: 'cockroach' };
 	}
 	if (!force && !json && isInteractive() && suggestionHints.length > 0) {
-		const { data } = await render(new Select(['No, abort', 'Yes, I want to execute all statements']));
-		if (data?.index === 0) {
+		const { status, data } = await render(new Select(['No, abort', 'Yes, I want to execute all statements']));
+		if (status === 'aborted' || data?.index === 0) {
 			render(`[${chalk.red('x')}] All changes were aborted`);
 			process.exit(0);
 		}
